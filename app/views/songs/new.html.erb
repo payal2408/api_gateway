@@ -1,0 +1,42 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h2 class="auth-title">Add media</h2>
+
+    <% if @error.present? %>
+      <p class="auth-error"><%= @error %></p>
+    <% end %>
+
+    <%= form_with url: songs_path, class: "auth-form", data: { turbo: false }, multipart: true do |f| %>
+      <div class="field">
+        <%= label_tag :media_type, "Type" %>
+        <%= select_tag :media_type, options_for_select([["Audio", "audio"], ["Video", "video"]], "audio"), required: true %>
+      </div>
+
+      <div class="field">
+        <%= label_tag :title %>
+        <%= text_field_tag :title, nil, required: true %>
+      </div>
+
+      <div class="field">
+        <%= label_tag :artist %>
+        <%= text_field_tag :artist, nil, required: true %>
+      </div>
+
+      <div class="field">
+        <%= label_tag :genre %>
+        <%= text_field_tag :genre, nil, placeholder: "Rock, Pop, Jazz, etc." %>
+      </div>
+
+      <div class="field">
+        <%= label_tag :file, "Upload file (optional)" %>
+        <%= file_field_tag :file, accept: "audio/*,video/*" %>
+      </div>
+
+      <%= submit_tag "Create", class: "auth-button" %>
+    <% end %>
+
+    <p class="auth-alt">
+      <%= link_to "Back to songs", songs_path %>
+    </p>
+  </div>
+</div>

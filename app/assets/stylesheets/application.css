@@ -1,0 +1,509 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+:root {
+	--ink: #000000;
+	--muted: #6a6a6a;
+	--surface: #ffffff;
+	--accent: #1db954;
+	--accent-strong: #1aa34a;
+	--accent-hover: #1ed760;
+	--border: #d9dadc;
+	--shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+	--card-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	--bg-dark: #121212;
+	--bg-secondary: #181818;
+	--text-light: #ffffff;
+	--text-muted: #b3b3b3;
+}
+
+body {
+	margin: 0;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+	color: var(--text-light);
+	background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-dark) 100%);
+	min-height: 100vh;
+}
+
+.auth-page {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 64px 20px;
+}
+
+.auth-card {
+	width: min(450px, 100%);
+	background: var(--bg-dark);
+	border: 1px solid #2a2a2a;
+	border-radius: 8px;
+	padding: 48px;
+	box-shadow: var(--shadow);
+}
+
+.auth-title {
+	margin: 0 0 32px;
+	font-size: 2.5rem;
+	font-weight: 700;
+	text-align: center;
+	color: var(--text-light);
+	letter-spacing: -0.04em;
+}
+
+.auth-form {
+	display: grid;
+	gap: 16px;
+}
+
+.field {
+	display: grid;
+	gap: 8px;
+	font-family: "Space Grotesk", "Segoe UI", sans-serif;
+}
+
+.field label {
+	font-size: 0.875rem;
+	font-weight: 700;
+	color: var(--text-light);
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.field input {
+	padding: 14px 16px;
+	border: 1px solid #727272;
+	border-radius: 4px;
+	font-size: 1rem;
+	background: var(--bg-secondary);
+	color: var(--text-light);
+	transition: border-color 0.2s ease;
+}
+
+.field select {
+	padding: 14px 16px;
+	border: 1px solid #727272;
+	border-radius: 4px;
+	font-size: 1rem;
+	background: var(--bg-secondary);
+	color: var(--text-light);
+	cursor: pointer;
+	transition: border-color 0.2s ease;
+}
+
+.field input[type="file"] {
+	padding: 8px 0;
+	border: none;
+	font-size: 0.95rem;
+	color: var(--text-light);
+}
+
+.field input:focus,
+.field select:focus {
+	outline: none;
+	border-color: var(--accent);
+}
+
+.auth-button {
+	margin-top: 20px;
+	padding: 16px 32px;
+	background: var(--accent);
+	color: var(--bg-dark);
+	border: none;
+	border-radius: 500px;
+	font-size: 1rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	width: 100%;
+}
+
+.auth-button:hover {
+	background: var(--accent-hover);
+	transform: scale(1.04);
+}
+
+.auth-alt {
+	margin: 24px 0 0;
+	text-align: center;
+	color: var(--text-muted);
+	font-size: 0.95rem;
+}
+
+.auth-alt a {
+	color: var(--text-light);
+	text-decoration: underline;
+	font-weight: 600;
+	transition: color 0.2s ease;
+}
+
+.auth-alt a:hover {
+	color: var(--accent);
+}
+
+.auth-divider {
+	margin: 32px 0 24px;
+	height: 1px;
+	background: #2a2a2a;
+}
+
+.auth-error {
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	border-radius: 4px;
+	background: rgba(229, 57, 53, 0.15);
+	color: #e53935;
+	border: 1px solid #e53935;
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.flash {
+	margin: 16px auto 0;
+	padding: 14px 20px;
+	width: min(720px, 92%);
+	border-radius: 4px;
+	font-size: 0.95rem;
+	font-weight: 600;
+}
+
+.flash-notice {
+	background: rgba(29, 185, 84, 0.15);
+	color: var(--accent);
+	border: 1px solid var(--accent);
+}
+
+.flash-alert {
+	background: rgba(229, 57, 53, 0.15);
+	color: #e53935;
+	border: 1px solid #e53935;
+}
+
+@media (max-width: 600px) {
+	.auth-card {
+		padding: 32px 24px;
+	}
+
+	.auth-title {
+		font-size: 2rem;
+	}
+
+	.songs-header {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 16px;
+	}
+
+	.header-buttons {
+		width: 100%;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.playlist-button,
+	.add-song-button {
+		width: 100%;
+		text-align: center;
+		justify-content: center;
+	}
+
+	.song-card {
+		padding: 12px;
+	}
+
+	.song-title {
+		font-size: 0.875rem;
+	}
+
+	.song-artist {
+		font-size: 0.75rem;
+	}
+
+	.songs-list {
+		grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+		gap: 16px;
+	}
+
+	.add-song-form .field {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.add-song-form .auth-button {
+		width: 100%;
+	}
+}
+
+/* Songs Page */
+.songs-page {
+	display: flex;
+	justify-content: center;
+	padding: 32px 24px 80px;
+	min-height: 100vh;
+}
+
+.songs-container {
+	width: min(1200px, 100%);
+}
+
+.songs-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 32px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid #282828;
+}
+
+.header-buttons {
+	display: flex;
+	gap: 12px;
+}
+
+.playlist-button {
+	padding: 12px 24px;
+	background: transparent;
+	color: var(--text-light);
+	border: 1px solid #535353;
+	border-radius: 500px;
+	text-decoration: none;
+	font-size: 0.875rem;
+	font-weight: 700;
+	transition: all 0.3s ease;
+	white-space: nowrap;
+}
+
+.playlist-button:hover {
+	background: #282828;
+	border-color: var(--text-light);
+	transform: scale(1.04);
+}
+
+.add-song-button {
+	padding: 12px 24px;
+	background: var(--accent);
+	color: var(--bg-dark);
+	border: none;
+	border-radius: 500px;
+	text-decoration: none;
+	font-size: 0.875rem;
+	font-weight: 700;
+	transition: all 0.3s ease;
+	white-space: nowrap;
+}
+
+.add-song-button:hover {
+	background: var(--accent-hover);
+	transform: scale(1.04);
+}
+
+.songs-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+	gap: 24px;
+}
+
+.song-card {
+	background: var(--bg-secondary);
+	border-radius: 8px;
+	padding: 16px;
+	transition: all 0.3s ease;
+	cursor: pointer;
+	position: relative;
+}
+
+.song-card:hover {
+	background: #282828;
+	transform: translateY(-4px);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.song-card::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 4px;
+	background: var(--accent);
+	border-radius: 8px 8px 0 0;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+.song-card:hover::before {
+	opacity: 1;
+}
+
+.song-info {
+	display: grid;
+	gap: 8px;
+}
+
+.song-icon {
+	width: 100%;
+	aspect-ratio: 1;
+	background: linear-gradient(135deg, var(--accent) 0%, #1aa34a 100%);
+	border-radius: 4px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 3rem;
+	margin-bottom: 12px;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.song-title {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 700;
+	color: var(--text-light);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.song-artist {
+	margin: 0;
+	font-size: 0.875rem;
+	color: var(--text-muted);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.song-genre {
+	margin: 4px 0 0;
+	font-size: 0.75rem;
+	color: var(--text-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	font-weight: 600;
+}
+
+.empty-state {
+	text-align: center;
+	padding: 120px 20px;
+	color: var(--text-muted);
+	font-size: 1.125rem;
+}
+
+.empty-state p {
+	margin: 0;
+}
+
+.add-to-playlist-section {
+	margin-top: 48px;
+	padding: 24px;
+	background: var(--bg-secondary);
+	border: 1px solid #282828;
+	border-radius: 8px;
+}
+
+.section-title {
+	margin: 0 0 20px;
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: var(--text-light);
+}
+
+.add-song-form .field {
+	display: flex;
+	gap: 12px;
+	align-items: flex-end;
+}
+
+.song-select {
+	flex: 1;
+	padding: 14px 16px;
+	border: 1px solid #727272;
+	border-radius: 4px;
+	font-size: 1rem;
+	background: var(--bg-dark);
+	color: var(--text-light);
+	cursor: pointer;
+	transition: border-color 0.2s ease;
+}
+
+.song-select:focus {
+	outline: none;
+	border-color: var(--accent);
+}
+
+.add-song-form .auth-button {
+	width: auto;
+	margin: 0;
+	padding: 14px 32px;
+}
+
+.nav-links {
+	margin-bottom: 24px;
+}
+
+.nav-link {
+	color: var(--text-muted);
+	text-decoration: none;
+	font-size: 0.875rem;
+	font-weight: 600;
+	transition: color 0.2s ease;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.nav-link:hover {
+	color: var(--text-light);
+}
+
+.playlist-link {
+	text-decoration: none;
+	color: inherit;
+	display: block;
+}
+
+.nav-link:hover {
+	color: var(--accent-strong);
+	text-decoration: underline;
+}
+
+.playlist-link {
+	text-decoration: none;
+	color: inherit;
+	display: block;
+}
+
+@media (max-width: 600px) {
+	.songs-header {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 16px;
+	}
+
+	.header-buttons {
+		width: 100%;
+		flex-direction: column;
+	}
+
+	.playlist-button,
+	.add-song-button {
+		width: 100%;
+		text-align: center;
+	}
+
+	.song-card {
+		padding: 16px 20px;
+	}
+
+	.song-title {
+		font-size: 1.1rem;
+	}
+}

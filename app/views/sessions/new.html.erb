@@ -1,0 +1,30 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h2 class="auth-title">Log in to Music</h2>
+
+    <% if flash[:alert].present? %>
+      <p class="auth-error"><%= flash[:alert] %></p>
+    <% end %>
+
+    <%= form_with url: login_path, class: "auth-form", data: { turbo: false } do |f| %>
+      <div class="field">
+        <%= label_tag :email, "Email address" %>
+        <%= text_field_tag :email, nil, autocomplete: "email", required: true, placeholder: "Email address" %>
+      </div>
+
+      <div class="field">
+        <%= label_tag :password %>
+        <%= password_field_tag :password, nil, autocomplete: "current-password", required: true, placeholder: "Password" %>
+      </div>
+
+      <%= submit_tag "Log in", class: "auth-button" %>
+    <% end %>
+
+    <div class="auth-divider"></div>
+
+    <p class="auth-alt">
+      Don't have an account?
+      <%= link_to "Sign up for Music", signup_path %>
+    </p>
+  </div>
+</div>

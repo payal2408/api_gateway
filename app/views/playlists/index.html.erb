@@ -1,0 +1,38 @@
+<div class="songs-page">
+  <div class="songs-container">
+    <div class="songs-header">
+      <h2 class="auth-title">My Playlists</h2>
+      <%= link_to "+ Create playlist", new_playlist_path, class: "add-song-button" %>
+    </div>
+
+    <div class="nav-links">
+      <%= link_to "← Back to songs", songs_path, class: "nav-link" %>
+    </div>
+
+    <% if @error.present? %>
+      <p class="auth-error"><%= @error %></p>
+    <% end %>
+
+    <% if @playlists.any? %>
+      <div class="songs-list">
+        <% @playlists.each do |playlist| %>
+          <%= link_to playlist_path(playlist["id"]), class: "playlist-link" do %>
+            <div class="song-card">
+              <div class="song-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                🎵
+              </div>
+              <div class="song-info">
+                <h3 class="song-title"><%= playlist["name"] %></h3>
+                <p class="song-artist">Playlist</p>
+              </div>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <p>No playlists yet. Create your first playlist!</p>
+      </div>
+    <% end %>
+  </div>
+</div>

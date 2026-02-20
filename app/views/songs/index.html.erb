@@ -1,0 +1,47 @@
+<div class="songs-page">
+  <div class="songs-container">
+    <div class="songs-header">
+      <h2 class="auth-title"><%= @media_type == "video" ? "Videos" : "All Media" %></h2>
+      <div class="header-buttons">
+        <%= link_to "🎵 Playlists", playlists_path, class: "playlist-button" %>
+        <% if @media_type == "video" %>
+          <%= link_to "📁 All Media", songs_path, class: "playlist-button" %>
+        <% else %>
+          <%= link_to "🎬 Videos", songs_path(media_type: "video"), class: "playlist-button" %>
+        <% end %>
+        <%= link_to "+ Add media", new_song_path, class: "add-song-button" %>
+      </div>
+    </div>
+
+    <% unless @token_present %>
+      <p class="auth-error">Not logged in. Please log in again.</p>
+    <% end %>
+
+    <% if @error.present? %>
+      <p class="auth-error"><%= @error %></p>
+    <% end %>
+
+    <% if @songs.any? %>
+      <div class="songs-list">
+        <% @songs.each do |song| %>
+          <div class="song-card">
+            <div class="song-icon">
+              <%= song["media_type"] == "video" ? "🎬" : "🎵" %>
+            </div>
+            <div class="song-info">
+              <h3 class="song-title"><%= song["title"] %></h3>
+              <p class="song-artist"><%= song["artist"] %></p>
+              <% if song["genre"].present? %>
+                <p class="song-genre"><%= song["genre"] %></p>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <p>No <%= @media_type == "video" ? "videos" : "media" %> yet. Add your first <%= @media_type == "video" ? "video" : "song" %>!</p>
+      </div>
+    <% end %>
+  </div>
+</div>

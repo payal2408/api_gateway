@@ -1,0 +1,46 @@
+<div class="songs-page">
+  <div class="songs-container">
+    <div class="songs-header">
+      <h2 class="auth-title"><%= @playlist["name"] %></h2>
+    </div>
+
+    <div class="nav-links">
+      <%= link_to "← Back to playlists", playlists_path, class: "nav-link" %>
+    </div>
+
+    <% if @songs.any? %>
+      <div class="songs-list">
+        <% @songs.each do |song| %>
+          <div class="song-card">
+            <div class="song-icon">
+              <%= song["media_type"] == "video" ? "🎬" : "🎵" %>
+            </div>
+            <div class="song-info">
+              <h3 class="song-title"><%= song["title"] %></h3>
+              <p class="song-artist"><%= song["artist"] %></p>
+              <% if song["genre"].present? %>
+                <p class="song-genre"><%= song["genre"] %></p>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <p>No songs in this playlist yet.</p>
+      </div>
+    <% end %>
+
+    <% if @available_songs.any? %>
+      <div class="add-to-playlist-section">
+        <h3 class="section-title">Add songs to playlist</h3>
+        <%= form_with url: add_song_playlist_path(@playlist["id"]), method: :post, class: "add-song-form", data: { turbo: false } do |f| %>
+          <div class="field">
+            <%= select_tag :song_id, options_for_select(@available_songs.map { |s| ["#{s["title"]} - #{s["artist"]}", s["id"]] }), prompt: "Select a song to add", class: "song-select" %>
+            <%= submit_tag "+ Add to playlist", class: "auth-button" %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

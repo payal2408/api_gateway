@@ -1,0 +1,22 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h2 class="auth-title">Create playlist</h2>
+
+    <% if @error.present? %>
+      <p class="auth-error"><%= @error %></p>
+    <% end %>
+
+    <%= form_with url: playlists_path, class: "auth-form", data: { turbo: false } do |f| %>
+      <div class="field">
+        <%= label_tag :name, "Playlist name" %>
+        <%= text_field_tag :name, nil, required: true, placeholder: "My awesome playlist" %>
+      </div>
+
+      <%= submit_tag "Create playlist", class: "auth-button" %>
+    <% end %>
+
+    <p class="auth-alt">
+      <%= link_to "Back to playlists", playlists_path %>
+    </p>
+  </div>
+</div>
