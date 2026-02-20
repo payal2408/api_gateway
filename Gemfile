@@ -65,5 +65,5 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "httparty", "~> 0.24.2"
+gem "faraday", "~> 2.7"
 gem 'byebug'

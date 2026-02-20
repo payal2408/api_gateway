@@ -7,22 +7,19 @@ class SongsController < ApplicationController
     @media_type = params[:media_type]
     
     query_params = @media_type.present? ? "?media_type=#{@media_type}" : ""
-    response = HTTParty.get(
-      "http://localhost:3002/songs#{query_params}",
-      headers: {
-        "Authorization" => "Bearer #{session[:jwt].to_s.strip}"
-      }
-    )
+    response = Faraday.get("#{SERVICES[:music]}/songs#{query_params}") do |req|
+      req.headers["Authorization"] = "Bearer #{session[:jwt].to_s.strip}"
+    end
 
-    if response.code.between?(200, 299)
-      parsed = response.parsed_response
+    if response.status.between?(200, 299)
+      parsed = JSON.parse(response.body)
       @songs = if parsed.is_a?(Hash)
         parsed["songs"] || []
       else
         parsed || []
       end
     else
-      parsed = response.parsed_response
+      parsed = JSON.parse(response.body) rescue {}
       @error = parsed.is_a?(Hash) ? parsed["error"] : "Unable to load songs"
       @songs = []
     end
@@ -46,21 +43,18 @@ class SongsController < ApplicationController
       body[:file] = params[:file]
     end
     
-    response = HTTParty.post(
-      "http://localhost:3002/songs",
-      headers: {
-        "Authorization" => "Bearer #{session[:jwt].to_s.strip}"
-      },
-      body: body
-    )
+    response = Faraday.post("#{SERVICES[:music]}/songs") do |req|
+      req.headers["Authorization"] = "Bearer #{session[:jwt].to_s.strip}"
+      req.body = body
+    end
 
-    if response.code.between?(200, 299)
+    if response.status.between?(200, 299)
       flash[:notice] = "#{params[:media_type].capitalize} created."
       redirect_to songs_path
     else
-      parsed = response.parsed_response
+      parsed = JSON.parse(response.body) rescue {}
       @error = parsed.is_a?(Hash) ? parsed["error"] : "Unable to create #{params[:media_type]}"
-      @error = "Please log in first." if response.code == 401
+      @error = "Please log in first." if response.status == 401
       render :new
     end
   end

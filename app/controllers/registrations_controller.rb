@@ -3,25 +3,18 @@ class RegistrationsController < ApplicationController
   end
 
   def create
-    response = HTTParty.post(
-      "http://localhost:3001/signup",
-      body: {
+    response = Faraday.post("#{SERVICES[:auth]}/signup") do |req|
+      req.body = {
         name: params[:name],
         email: params[:email],
         password: params[:password]
       }
-    )
+    end
 
-    if response.code == 200
-      parsed = response.parsed_response
+    if response.status == 200
+      parsed = JSON.parse(response.body) rescue {}
       token = parsed.is_a?(Hash) ? parsed["token"] : nil
-      token ||= response["token"] if response.respond_to?(:[])
-      token ||= begin
-        JSON.parse(response.body)["token"]
-      rescue
-        nil
-      end
-      if token.present?
+      if token
         session[:jwt] = token
         redirect_to songs_path
       else

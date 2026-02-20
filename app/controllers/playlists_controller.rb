@@ -2,15 +2,12 @@ class PlaylistsController < ApplicationController
   before_action :require_login
 
   def index
-    response = HTTParty.get(
-      "http://localhost:3003/playlists",
-      headers: {
-        "Authorization" => "Bearer #{session[:jwt].to_s.strip}"
-      }
-    )
+    response = Faraday.get("#{SERVICES[:playlist]}/playlists") do |req|
+      req.headers["Authorization"] = "Bearer #{session[:jwt].to_s.strip}"
+    end
 
-    if response.code.between?(200, 299)
-      parsed = response.parsed_response
+    if response.status.between?(200, 299)
+      parsed = JSON.parse(response.body)
       @playlists = parsed.is_a?(Array) ? parsed : []
     else
       @playlists = []
@@ -22,51 +19,43 @@ class PlaylistsController < ApplicationController
   end
 
   def create
-    response = HTTParty.post(
-      "http://localhost:3003/playlists",
-      headers: {
-        "Authorization" => "Bearer #{session[:jwt].to_s.strip}"
-      },
-      body: {
+    response = Faraday.post("#{SERVICES[:playlist]}/playlists") do |req|
+      req.headers["Authorization"] = "Bearer #{session[:jwt].to_s.strip}"
+      req.body = {
         name: params[:name]
       }
-    )
+    end
 
-    if response.code.between?(200, 299)
+    if response.status.between?(200, 299)
       flash[:notice] = "Playlist created."
       redirect_to playlists_path
     else
-      parsed = response.parsed_response
+      parsed = JSON.parse(response.body) rescue {}
       @error = parsed.is_a?(Hash) ? parsed["error"] : "Unable to create playlist"
       render :new
     end
   end
 
   def show
-    response = HTTParty.get(
-      "http://localhost:3003/playlists/#{params[:id]}",
-      headers: {
-        "Authorization" => "Bearer #{session[:jwt].to_s.strip}"
-      }
-    )
+    response = Faraday.get("#{SERVICES[:playlist]}/playlists/#{params[:id]}") do |req|
+      req.headers["Authorization"] = "Bearer #{session[:jwt].to_s.strip}"
+    end
 
-    if response.code.between?(200, 299)
-      parsed = response.parsed_response
+    if response.status.between?(200, 299)
+      parsed = JSON.parse(response.body)
       @playlist = parsed["playlist"]
       @playlist_songs = parsed["songs"] || []
       
       # Fetch actual song details from music service
       if @playlist_songs.any?
         song_ids = @playlist_songs.map { |ps| ps["song_id"] }
-        songs_response = HTTParty.get(
-          "http://localhost:3002/songs",
-          headers: {
-            "Authorization" => "Bearer #{session[:jwt].to_s.strip}"
-          }
-        )
+        songs_response = Faraday.get("#{SERVICES[:music]}/songs") do |req|
+          req.headers["Authorization"] = "Bearer #{session[:jwt].to_s.strip}"
+        end
         
-        if songs_response.code.between?(200, 299)
-          all_songs = songs_response.parsed_response.is_a?(Array) ? songs_response.parsed_response : []
+        if songs_response.status.between?(200, 299)
+          all_songs = JSON.parse(songs_response.body)
+          all_songs = all_songs.is_a?(Array) ? all_songs : []
           @songs = all_songs.select { |s| song_ids.include?(s["id"]) }
         else
           @songs = []
@@ -76,13 +65,16 @@ class PlaylistsController < ApplicationController
       end
       
       # Fetch all available songs for adding to playlist
-      all_songs_response = HTTParty.get(
-        "http://localhost:3002/songs",
-        headers: {
-          "Authorization" => "Bearer #{session[:jwt].to_s.strip}"
-        }
-      )
-      @available_songs = all_songs_response.code.between?(200, 299) ? (all_songs_response.parsed_response.is_a?(Array) ? all_songs_response.parsed_response : []) : []
+      all_songs_response = Faraday.get("#{SERVICES[:music]}/songs") do |req|
+        req.headers["Authorization"] = "Bearer #{session[:jwt].to_s.strip}"
+      end
+      
+      if all_songs_response.status.between?(200, 299)
+        result = JSON.parse(all_songs_response.body)
+        @available_songs = result.is_a?(Array) ? result : []
+      else
+        @available_songs = []
+      end
     else
       flash[:alert] = "Playlist not found"
       redirect_to playlists_path
@@ -90,17 +82,14 @@ class PlaylistsController < ApplicationController
   end
 
   def add_song
-    response = HTTParty.post(
-      "http://localhost:3003/playlists/#{params[:id]}/add_song",
-      headers: {
-        "Authorization" => "Bearer #{session[:jwt].to_s.strip}"
-      },
-      body: {
+    response = Faraday.post("#{SERVICES[:playlist]}/playlists/#{params[:id]}/add_song") do |req|
+      req.headers["Authorization"] = "Bearer #{session[:jwt].to_s.strip}"
+      req.body = {
         song_id: params[:song_id]
       }
-    )
+    end
 
-    if response.code.between?(200, 299)
+    if response.status.between?(200, 299)
       flash[:notice] = "Song added to playlist."
       redirect_to playlist_path(params[:id])
     else
